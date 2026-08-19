@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لمتنا الحلوة | Reunion & Dish Party 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e57;
+            --primary-hover: #ee5253;
+            --secondary: #0be881;
+            --dark: #2d3436;
+            --muted: #636e72;
+            --bg: #f4f7fc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 760px;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin: auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ff5e57, #ff9f43);
+            color: white;
+            padding: 26px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .event-meta {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: 0.88rem;
+        }
+
+        .meta-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(4px);
+            text-decoration: none;
+            color: white;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .countdown-box {
+            background: rgba(0, 0, 0, 0.15);
+            padding: 6px 12px;
+            border-radius: 10px;
+            min-width: 55px;
+        }
+
+        .countdown-box .val {
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .countdown-box .lbl {
+            font-size: 0.7rem;
+            opacity: 0.85;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #fff;
+            border-bottom: 2px solid #f1f5f9;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 13px 8px;
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: #fff9f9;
+        }
+
+        .tab-btn.admin-tab {
+            color: #8b5cf6;
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 22px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], input[type="tel"], input[type="password"], select, textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            background-color: #fafbfc;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(255, 94, 87, 0.12);
+        }
+
+        .attendance-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .attendance-card {
+            border: 2px solid var(--border);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .attendance-card input { display: none; }
+
+        .attendance-card.active-yes {
+            border-color: var(--secondary);
+            background: #eefcf5;
+            color: #065f46;
+        }
+
+        .attendance-card.active-no {
+            border-color: var(--primary);
+            background: #fff5f5;
+            color: #991b1b;
+        }
+
+        #food-box {
+            background: #fff9f5;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px dashed #ffd8c2;
+            margin-bottom: 16px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .category-chip {
+            border: 2px solid var(--border);
+            padding: 8px 4px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            background: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .category-chip.selected {
+            border-color: var(--primary);
+            background: #fff2f2;
+            color: var(--primary);
+        }
+
+        .dish-chips-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .dish-pill {
+            padding: 7px 12px;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .dish-pill .dish-count-badge {
+            background: #ffeaa7;
+            color: #d63031;
+            font-size: 0.72rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        .dish-pill.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .dish-pill.selected .dish-count-badge {
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+        }
+
+        .vibes-box {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover { background: var(--primary-hover); }
+        .submit-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        .attendee-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .attendee-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .plus-badge {
+            background: #e0f2fe;
+            color: #0284c7;
+            font-size: 0.72rem;
+            padding: 2px 7px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .admin-auth-box {
+            text-align: center;
+            max-width: 320px;
+            margin: 40px auto;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #f8fafc;
+        }
+
+        .admin-table-wrap {
+            overflow-x: auto;
+            margin-top: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: right;
+        }
+
+        .admin-table th {
+            background: #f1f5f9;
+            padding: 10px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .admin-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .delete-row-btn {
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .btn-action.green { background: #10b981; color: white; border-color: #10b981; }
+        .btn-action.red { background: #fee2e2; color: #dc2626; border-color: #fca5a5; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            padding: 24px;
+            text-align: center;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-top: 14px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="hero">
+        <h1>Reunion & Dish Party 🥳</h1>
+        <p>سجل مشاركتك واختار طبقك عشان ننبسط باللمة!</p>
+        
+        <div class="event-meta">
+            <span class="meta-tag">📅 الخميس 10 سبتمبر 2026</span>
+            <span class="meta-tag">📍 لوكيشن اللمة</span>
+        </div>
+
+        <div class="countdown-container">
+            <div class="countdown-box"><span class="val" id="cdDays">00</span><span class="lbl">أيام</span></div>
+            <div class="countdown-box"><span class="val" id="cdHours">00</span><span class="lbl">ساعات</span></div>
+            <div class="countdown-box"><span class="val" id="cdMins">00</span><span class="lbl">دقائق</span></div>
+            <div class="countdown-box"><span class="val" id="cdSecs">00</span><span class="lbl">ثواني</span></div>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('form')">📝 تسجيل المشاركة</button>
+        <button class="tab-btn" onclick="switchTab('dishes')">🍲 قائمة الأكل العامة (<span id="tabCount">0</span>)</button>
+        <button class="tab-btn admin-tab" onclick="switchTab('admin')">🔒 لوحة المنظم (خاص)</button>
+    </div>
+
+    <!-- TAB 1: FORM -->
+    <div class="tab-pane active" id="tabForm">
+        <form id="partyForm">
+            <div class="form-group">
+                <label for="fullName">الاسم بالكامل *</label>
+                <input type="text" id="fullName" required placeholder="اكتب اسمك هنا">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">رقم الهاتف / واتساب * <small style="color:var(--muted); font-weight:normal;">(لن يظهر للعامة)</small></label>
+                <input type="tel" id="phone" required placeholder="01xxxxxxxxx">
+            </div>
+
+            <div class="form-group">
+                <label>تأكيد الحضور *</label>
+                <div class="attendance-options">
+                    <label class="attendance-card active-yes" id="cardYes">
+                        <input type="radio" name="attending" value="yes" checked> 🎉 أكيد جاي!
+                    </label>
+                    <label class="attendance-card" id="cardNo">
+                        <input type="radio" name="attending" value="no"> 💔 معتذر
+                    </label>
+                </div>
+            </div>
+
+            <div id="attendingSection">
+                <div class="form-group">
+                    <label for="companions">المرافقين (+1):</label>
+                    <select id="companions">
+                        <option value="0">جاي لوحدي (1 فرد)</option>
+                        <option value="1">معايا شخص إضافي (+1)</option>
+                        <option value="2">معايا شخصين (+2)</option>
+                        <option value="3">معايا 3 أشخاص (+3)</option>
+                    </select>
+                </div>
+
+                <div id="food-box">
+                    <label style="display:block; margin-bottom:8px;">اختار الصنف اللي هتجيبه معاك:</label>
+                    <div class="category-grid" id="categoryGrid"></div>
+                    <div class="dish-chips-list" id="dishPills"></div>
+                    
+                    <div class="form-group" id="customInputWrap" style="display:none;">
+                        <input type="text" id="customDishText" placeholder="اكتب تفاصيل الصنف البديل...">
+                    </div>
+                </div>
+
+                <div class="vibes-box">
+                    <div class="form-group">
+                        <label>🎵 أغنية ذكريات تقترحها لليوم:</label>
+                        <input type="text" id="songInput" placeholder="اسم الأغنية أو المطرب">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>💭 كلمة أو ذكرى حابب تشاركها:</label>
+                        <textarea id="memoryInput" rows="2" placeholder="اكتب رسالتك للصحاب..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">تأكيد التسجيل 🚀</button>
+        </form>
+    </div>
+
+    <!-- TAB 2: PUBLIC DISHES VIEW -->
+    <div class="tab-pane" id="tabDishes">
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:14px;">هذه القائمة مرئية للجميع لمتابعة الأصناف والتنسيق (بدون أرقام الهواتف 🔒):</p>
+        <div id="publicAttendeesList"></div>
+    </div>
+
+    <!-- TAB 3: ADMIN VIEW -->
+    <div class="tab-pane" id="tabAdmin">
+        <div id="adminLockScreen" class="admin-auth-box">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">🔐</div>
+            <h3 style="font-size:1.1rem; margin-bottom:6px;">لوحة المنظم محمية</h3>
+            <p style="font-size:0.8rem; color:var(--muted); margin-bottom:14px;">أدخل رمز الـ PIN لعرض أرقام الهواتف وإدارة الكشف</p>
+            <input type="password" id="adminPinInput" placeholder="  " style="text-align:center; letter-spacing: 4px; font-size:1.2rem;">
+            <button class="submit-btn" style="margin-top:10px; padding:10px;" onclick="verifyAdminPin()">دخول 🔓</button>
+            <div id="pinError" style="color:#ef4444; font-size:0.8rem; margin-top:8px; display:none;">الرمز غير صحيح!</div>
+        </div>
+
+        <div id="adminContent" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 style="font-size:1.1rem;">📊 البيانات الكاملة لكشف الحضور</h3>
+                <button class="btn-action" onclick="lockAdmin()">🔒 قفل اللوحة</button>
+            </div>
+
+            <div class="admin-actions">
+                <button class="btn-action green" onclick="exportToCSV()">📥 تصدير الكشف إكسل (CSV)</button>
+                <button class="btn-action red" onclick="clearAllData()">🗑 مسح كل البيانات محلياً</button>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الهاتف</th>
+                            <th>الحالة</th>
+                            <th>المرافقين</th>
+                            <th>الصنف</th>
+                            <th>الأغنية / الذكرى</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: WhatsApp Share Ticket -->
+<div class="modal-overlay" id="shareModal">
+    <div class="modal-card">
+        <div style="font-size: 3rem; margin-bottom: 8px;">🎉</div>
+        <h2 style="font-size:1.3rem; margin-bottom: 6px;">تم تسجيلك بنجاح!</h2>
+        <p style="color:var(--muted); font-size:0.9rem;" id="modalText"></p>
+        
+        <a id="waShareLink" target="_blank" class="wa-btn">
+            <span>مشاركة في جروب الواتساب</span> 📲
+        </a>
+        <button onclick="closeModal()" class="btn-action" style="width:100%; margin-top:10px;">إغلاق وعرض الأطباق</button>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkasPHLekuZl6zuf2YzcwJQJDQbOGej5Rk1i_btp-0yy9RxB1h-8iDR3EDj_ml7g9T8Q/exec";
+
+    const menuTree = {
+        "حادق 🍕": ["مكرونة بشاميل / لازانيا", "جلاش / رقاق باللحمة", "بيتزا وميني بيتزا", "كفتة مشوية / بانيه", "حواوشي وفطائر حادقة", "محاشي وطواجن", "صنف حادق آخر..."],
+        "حلويات 🍰": ["بسبوسة / كنافة شرقية", "أم علي / بلح الشام", "تشيز كيك وتيراميسو", "كيك شوكولاتة / تورتة", "سينابون ودوناتس", "صنف حلو آخر..."],
+        "مقبلات 🥗": ["سمبوسك وسبرينج رولز", "كول سلو ومقبلات", "سلطة خضراء / زبادي", "مقبلات أخرى..."],
+        "مشروبات 🧃": ["عصائر فريش", "مشروبات غازية وكانزات", "مياه معدنية مثلجة", "أدوات مائدة بلاستيك"]
+    };
+
+    const ADMIN_PIN = "2026";
+    let isAdminUnlocked = false;
+
+    let attendees = JSON.parse(localStorage.getItem('reunion_attendees_live')) || [];
+    let selectedCat = "حادق 🍕";
+    let selectedDish = menuTree[selectedCat][0];
+
+    // موعد الحفلة المحدد: الخميس 10 سبتمبر 2026 الساعة 6 مساءً
+    const targetDate = new Date(2026, 8, 10, 18, 0, 0);
+
+    function updateCountdown() {
+        const diff = targetDate - new Date();
+        if (diff <= 0) {
+            document.getElementById('cdDays').innerText = "00";
+            document.getElementById('cdHours').innerText = "00";
+            document.getElementById('cdMins').innerText = "00";
+            document.getElementById('cdSecs').innerText = "00";
+            return;
+        }
+        document.getElementById('cdDays').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+        document.getElementById('cdHours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+        document.getElementById('cdMins').innerText = Math.floor((diff / 1000 / 60) % 60).toString().padStart(2, '0');
+        document.getElementById('cdSecs').innerText = Math.floor((diff / 1000) % 60).toString().padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+
+        event.currentTarget.classList.add('active');
+        if (tabId === 'form') document.getElementById('tabForm').classList.add('active');
+        if (tabId === 'dishes') { document.getElementById('tabDishes').classList.add('active'); renderPublicDishes(); }
+        if (tabId === 'admin') { 
+            document.getElementById('tabAdmin').classList.add('active'); 
+            checkAdminView();
+        }
+    }
+
+    function verifyAdminPin() {
+        const pin = document.getElementById('adminPinInput').value;
+        if (pin === ADMIN_PIN) {
+            isAdminUnlocked = true;
+            document.getElementById('pinError').style.display = 'none';
+            document.getElementById('adminPinInput').value = '';
+            checkAdminView();
+        } else {
+            document.getElementById('pinError').style.display = 'block';
+        }
+    }
+
+    function checkAdminView() {
+        if (isAdminUnlocked) {
+            document.getElementById('adminLockScreen').style.display = 'none';
+            document.getElementById('adminContent').style.display = 'block';
+            renderAdminTable();
+        } else {
+            document.getElementById('adminLockScreen').style.display = 'block';
+            document.getElementById('adminContent').style.display = 'none';
+        }
+    }
+
+    function lockAdmin() {
+        isAdminUnlocked = false;
+        checkAdminView();
+    }
+
+    function renderMenu() {
+        const catGrid = document.getElementById('categoryGrid');
+        catGrid.innerHTML = '';
+        Object.keys(menuTree).forEach(cat => {
+            const btn = document.createElement('div');
+            btn.className = `category-chip ${cat === selectedCat ? 'selected' : ''}`;
+            btn.innerText = cat;
+            btn.onclick = () => {
+                selectedCat = cat;
+                selectedDish = menuTree[cat][0];
+                renderMenu();
+            };
+            catGrid.appendChild(btn);
+        });
+
+        const pillsContainer = document.getElementById('dishPills');
+        pillsContainer.innerHTML = '';
+        menuTree[selectedCat].forEach(dish => {
+            const count = attendees.filter(a => a.attending === 'yes' && a.dish === dish).length;
+            const pill = document.createElement('div');
+            pill.className = `dish-pill ${dish === selectedDish ? 'selected' : ''}`;
+            
+            let countBadge = count > 0 ? `<span class="dish-count-badge">مختار ${count}x</span>` : '';
+            pill.innerHTML = `<span>${dish}</span>${countBadge}`;
+            pill.onclick = () => {
+                selectedDish = dish;
+                renderMenu();
+            };
+            pillsContainer.appendChild(pill);
+        });
+
+        const isCustom = selectedDish.includes("آخر");
+        document.getElementById('customInputWrap').style.display = isCustom ? 'block' : 'none';
+        if (isCustom) document.getElementById('customDishText').setAttribute('required', 'true');
+        else document.getElementById('customDishText').removeAttribute('required');
+    }
+
+    document.querySelectorAll('input[name="attending"]').forEach(r => {
+        r.addEventListener('change', (e) => {
+            const isYes = e.target.value === 'yes';
+            document.getElementById('cardYes').classList.toggle('active-yes', isYes);
+            document.getElementById('cardNo').classList.toggle('active-no', !isYes);
+            document.getElementById('attendingSection').style.display = isYes ? 'block' : 'none';
+        });
+    });
+
+    document.getElementById('partyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerText = "جاري الحفظ في الشيت... ⏳";
+
+        const name = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const isAttending = document.querySelector('input[name="attending"]:checked').value;
+        const companions = document.getElementById('companions').value;
+        
+        let dishName = selectedDish;
+        if (selectedDish.includes("آخر")) {
+            dishName = document.getElementById('customDishText').value.trim();
+        }
+
+        const song = document.getElementById('songInput').value.trim();
+        const memory = document.getElementById('memoryInput').value.trim();
+
+        const payload = {
+            id: Date.now(),
+            name: name,
+            phone: phone,
+            attending: isAttending,
+            companions: companions,
+            category: selectedCat,
+            dish: dishName,
+            song: song,
+            memory: memory
+        };
+
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            attendees.push(payload);
+            localStorage.setItem('reunion_attendees_live', JSON.stringify(attendees));
+
+            const shareMsg = isAttending === 'yes'
+                ? `أنا سجلت في الـ Reunion 🎉 ميعادنا الخميس 10 سبتمبر وجايب معايا: ${dishName} 🍲!`
+                : `للأسف مش هقدر أحضر معاكم المرة دي 💔`;
+            
+            document.getElementById('waShareLink').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMsg)}`;
+            document.getElementById('modalText').innerHTML = `شكراً يا <strong>${name}</strong>، تم تسجيلك بنجاح وحفظ بياناتك في الشيت!`;
+            document.getElementById('shareModal').style.display = 'flex';
+
+            document.getElementById('partyForm').reset();
+            renderMenu();
+            updateCount();
+
+        } catch (err) {
+            alert("تم الحفظ محلياً وحدث خطأ في الاتصال بالسيرفر.");
+            console.error(err);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "تأكيد التسجيل 🚀";
+        }
+    });
+
+    function closeModal() {
+        document.getElementById('shareModal').style.display = 'none';
+        switchTab('dishes');
+    }
+
+    function renderPublicDishes() {
+        const wrap = document.getElementById('publicAttendeesList');
+        wrap.innerHTML = '';
+        const active = attendees.filter(a => a.attending === 'yes');
+
+        if (active.length === 0) {
+            wrap.innerHTML = `<div style="text-align:center; padding:30px; color:var(--muted);">لا توجد أطباق مسجلة حتى الآن.</div>`;
+            return;
+        }
+
+        active.forEach(a => {
+            const card = document.createElement('div');
+            card.className = 'attendee-card';
+            card.innerHTML = `
+                <div>
+                    <span class="attendee-name">
+                        ${a.name}
+                        ${a.companions > 0 ? `<span class="plus-badge">+${a.companions}</span>` : ''}
+                    </span>
+                    <span style="font-size:0.85rem; color:var(--muted);">🍲 ${a.dish}</span>
+                </div>
+                <span style="font-size:0.75rem; font-weight:700; color:var(--muted); background:#f1f5f9; padding:4px 8px; border-radius:12px;">${a.category.split(' ')[0]}</span>
+            `;
+            wrap.appendChild(card);
+        });
+    }
+
+    function renderAdminTable() {
+        const tbody = document.getElementById('adminTableBody');
+        tbody.innerHTML = '';
+
+        if (attendees.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">لا توجد أي بيانات مسجلة.</td></tr>`;
+            return;
+        }
+
+        attendees.forEach((item) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${item.name}</strong></td>
+                <td><a href="tel:${item.phone}" style="color:#0284c7; text-decoration:none; font-weight:bold;">${item.phone}</a></td>
+                <td>${item.attending === 'yes' ? '✅ حاضر' : '❌ معتذر'}</td>
+                <td>${item.companions > 0 ? '+' + item.companions : '0'}</td>
+                <td>${item.attending === 'yes' ? item.dish : '-'}</td>
+                <td><small>${item.song ? '🎵 ' + item.song : ''} ${item.memory ? '<br>💬 ' + item.memory : ''}</small></td>
+                <td><button class="delete-row-btn" onclick="deleteEntry(${item.id})">حذف</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function deleteEntry(id) {
+        if (confirm("هل تريد بالتأكيد حذف هذا المسجل من الكشف المحلي؟")) {
+            attendees = attendees.filter(a => a.id !== id);
+            localStorage.setItem('reunion_attendees_live', JSON.stringify(attendees));
+            renderAdminTable();
+            renderPublicDishes();
+            updateCount();
+        }
+    }
+
+    function exportToCSV() {
+        let csvContent = "\uFEFFالاسم,الهاتف,الحالة,المرافقين,نوع الصنف,الطبق,الأغنية,الذكرى\n";
+        attendees.forEach(r => {
+            csvContent += `"${r.name}","${r.phone}","${r.attending}","${r.companions || 0}","${r.category || ''}","${r.dish || ''}","${r.song || ''}","${r.memory || ''}"\n`;
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `Reunion_Data_2026_09_10.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function clearAllData() {
+        if (confirm("تحذير: سيتم مسح البيانات المحفوظة محلياً فقط. هل تريد المتابعة؟")) {
+            localStorage.removeItem('reunion_attendees_live');
+            attendees = [];
+            renderAdminTable();
+            renderPublicDishes();
+            updateCount();
+        }
+    }
+
+    function updateCount() {
+        document.getElementById('tabCount').innerText = attendees.filter(a => a.attending === 'yes').length;
+    }
+
+    renderMenu();
+    updateCount();
+</script>
+
+</body>
+</html>
